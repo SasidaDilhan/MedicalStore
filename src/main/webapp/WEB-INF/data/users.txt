@@ -1,2 +1,3 @@
-U001,Nimal Perera,nimalperera@gmail.com,9999
-U001,Nimal Perera,nimalperera@gmail.com,9999
+A001,Admin,admin@gmail.com,admin123,ADMIN
+U001,Kamal,kamal@gmail.com,1234,CUSTOMER
+U002,kavidu lakshan,kavidu@gmail.com,1234,CUSTOMER

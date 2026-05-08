@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="91" width="331" height="306" rx="8" fill="#E9EEF4"/>
+  <rect x="16" y="91" width="331" height="58" fill="#C7CED8"/>
+  <path d="M50 66V99C50 110 59 119 70 119H75C86 119 95 110 95 99V66" stroke="#050505" stroke-width="16"/>
+  <path d="M116 66V99C116 110 125 119 136 119H141C152 119 161 110 161 99V66" stroke="#050505" stroke-width="16"/>
+  <path d="M182 66V99C182 110 191 119 202 119H207C218 119 227 110 227 99V66" stroke="#050505" stroke-width="16"/>
+  <path d="M248 66V99C248 110 257 119 268 119H273C284 119 293 110 293 99V66" stroke="#050505" stroke-width="16"/>
+  <rect x="74" y="66" width="17" height="33" fill="#FFD865"/>
+  <rect x="140" y="66" width="17" height="33" fill="#FFD865"/>
+  <rect x="206" y="66" width="17" height="33" fill="#FFD865"/>
+  <rect x="272" y="66" width="17" height="33" fill="#FFD865"/>
+  <rect x="41" y="190" width="279" height="181" rx="7" fill="#FFEBA5" stroke="#050505" stroke-width="16"/>
+  <rect x="92" y="289" width="31" height="82" fill="#FF705C" stroke="#050505" stroke-width="16"/>
+  <rect x="157" y="256" width="33" height="115" fill="#FF705C" stroke="#050505" stroke-width="16"/>
+  <rect x="224" y="223" width="32" height="148" fill="#FF705C" stroke="#050505" stroke-width="16"/>
+  <path d="M330 219L304 231L340 269L302 326C282 356 272 382 272 411C272 466 318 496 389 496C460 496 496 466 496 411C496 382 486 356 466 326L428 269L458 231L445 218L417 240L407 198H369L360 240L330 219Z" fill="#B7DE7C"/>
+  <path d="M340 269H428" stroke="#050505" stroke-width="16"/>
+  <path d="M304 231L340 269L302 326C282 356 272 382 272 411C272 466 318 496 389 496C460 496 496 466 496 411C496 382 486 356 466 326L428 269L458 231" stroke="#050505" stroke-width="16"/>
+  <path d="M330 219L360 240L369 198H407L417 240L445 218" stroke="#050505" stroke-width="16"/>
+  <path d="M355 397V421C355 434 365 444 378 444H400C413 444 423 434 423 421V406C423 393 413 383 400 383H378C365 383 355 373 355 360V345C355 332 365 322 378 322H400C413 322 423 332 423 345V377" stroke="#050505" stroke-width="16"/>
+  <path d="M388 313V463" stroke="#050505" stroke-width="16"/>
+  <circle cx="330" cy="25" r="8" fill="#FF826F"/>
+  <circle cx="396" cy="25" r="8" fill="#FF826F"/>
+  <circle cx="462" cy="25" r="8" fill="#FF826F"/>
+  <circle cx="91" cy="471" r="8" fill="#FF826F"/>
+  <circle cx="157" cy="471" r="8" fill="#FF826F"/>
+  <circle cx="223" cy="471" r="8" fill="#FF826F"/>
+</svg>

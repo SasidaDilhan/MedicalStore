@@ -8,10 +8,15 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class OrderService {
 
-    private static final String ORDER_FILE = "src/main/resources/data/orders.txt";
+    private final String orderFile;
+
+    public OrderService(String orderFile) {
+        this.orderFile = orderFile;
+    }
 
     public void placeOrder(Order order) {
         String data = order.getOrderId() + "," +
@@ -21,14 +26,17 @@ public class OrderService {
                 order.getTotalPrice() + "," +
                 order.getStatus();
 
-        FileUtil.appendToFile(ORDER_FILE, data);
-        System.out.println("Order placed successfully.");
+        FileUtil.appendToFile(orderFile, data);
+    }
+
+    public String generateOrderId() {
+        return "O" + UUID.randomUUID().toString().substring(0, 6);
     }
 
     public List<Order> getAllOrders() {
         List<Order> orders = new ArrayList<>();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(ORDER_FILE))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(orderFile))) {
             String line;
 
             while ((line = reader.readLine()) != null) {
@@ -53,31 +61,6 @@ public class OrderService {
         return orders;
     }
 
-    public Order getOrderById(String orderId) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(ORDER_FILE))) {
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(",");
-
-                if (parts.length == 6 && parts[0].equals(orderId)) {
-                    return new Order(
-                            parts[0],
-                            parts[1],
-                            parts[2],
-                            Integer.parseInt(parts[3]),
-                            Double.parseDouble(parts[4]),
-                            parts[5]
-                    );
-                }
-            }
-        } catch (IOException e) {
-            System.out.println("Error searching order: " + e.getMessage());
-        }
-
-        return null;
-    }
-
     public boolean updateOrderStatus(String orderId, String newStatus) {
         List<Order> orders = getAllOrders();
         List<String> updatedLines = new ArrayList<>();
@@ -100,7 +83,7 @@ public class OrderService {
         }
 
         if (updated) {
-            FileUtil.writeAllLines(ORDER_FILE, updatedLines);
+            FileUtil.writeAllLines(orderFile, updatedLines);
         }
 
         return updated;
@@ -128,7 +111,7 @@ public class OrderService {
         }
 
         if (deleted) {
-            FileUtil.writeAllLines(ORDER_FILE, updatedLines);
+            FileUtil.writeAllLines(orderFile, updatedLines);
         }
 
         return deleted;

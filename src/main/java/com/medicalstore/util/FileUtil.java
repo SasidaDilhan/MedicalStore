@@ -1,14 +1,19 @@
 package com.medicalstore.util;
 
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.RandomAccessFile;
 import java.util.List;
 
 public class FileUtil {
 
     public static void appendToFile(String filePath, String data) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
+            if (needsLineBreakBeforeAppend(filePath)) {
+                writer.newLine();
+            }
             writer.write(data);
             writer.newLine();
         } catch (IOException e) {
@@ -24,6 +29,20 @@ public class FileUtil {
             }
         } catch (IOException e) {
             System.out.println("Error rewriting file: " + e.getMessage());
+        }
+    }
+
+    private static boolean needsLineBreakBeforeAppend(String filePath) throws IOException {
+        File file = new File(filePath);
+
+        if (!file.exists() || file.length() == 0) {
+            return false;
+        }
+
+        try (RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r")) {
+            randomAccessFile.seek(file.length() - 1);
+            byte lastByte = randomAccessFile.readByte();
+            return lastByte != '\n' && lastByte != '\r';
         }
     }
 }

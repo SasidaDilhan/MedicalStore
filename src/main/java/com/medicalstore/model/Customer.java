@@ -6,7 +6,7 @@ public class Customer extends User {
     public Customer() {}
 
     public Customer(String id, String name, String email, String password, String address) {
-        super(id, name, email, password);
+        super(id, name, email, password, "CUSTOMER");
         this.address = address;
     }
 

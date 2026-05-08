@@ -1,8 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.medicalstore.model.User" %>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Add Medicine</title>
+    <link rel="stylesheet" href="css/style.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -59,7 +61,10 @@
     </style>
 </head>
 <body>
+<jsp:include page="components/navbar.jsp" />
 <div class="container">
+    <div class="card">
+
     <h2>Add Medicine</h2>
 
     <form action="add-medicine" method="post">
@@ -75,6 +80,7 @@
 
     <a class="link-btn" href="medicines">View Medicines</a>
     <a class="link-btn" href="home">Back to Home</a>
+</div>
 </div>
 </body>
 </html>

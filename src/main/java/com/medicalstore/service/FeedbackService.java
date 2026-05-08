@@ -3,15 +3,17 @@ package com.medicalstore.service;
 import com.medicalstore.model.Feedback;
 import com.medicalstore.util.FileUtil;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FeedbackService {
 
-    private static final String FEEDBACK_FILE = "src/main/resources/data/feedbacks.txt";
+    private final String feedbackFile;
+
+    public FeedbackService(String feedbackFile) {
+        this.feedbackFile = feedbackFile;
+    }
 
     public void addFeedback(Feedback feedback) {
         String data = feedback.getFeedbackId() + "," +
@@ -21,74 +23,70 @@ public class FeedbackService {
                 feedback.getComment() + "," +
                 feedback.getDate();
 
-        FileUtil.appendToFile(FEEDBACK_FILE, data);
-        System.out.println("Feedback added successfully.");
+        FileUtil.appendToFile(feedbackFile, data);
+    }
+
+    public String generateFeedbackId() {
+        List<Feedback> feedbacks = getAllFeedbacks();
+
+        int max = 0;
+
+        for (Feedback feedback : feedbacks) {
+            String id = feedback.getFeedbackId();
+
+            if (id != null && id.matches("F\\d+")) {
+                try {
+                    int number = Integer.parseInt(id.substring(1));
+
+                    if (number > max) {
+                        max = number;
+                    }
+                } catch (NumberFormatException e) {
+                    // ignore invalid IDs
+                }
+            }
+        }
+
+        return String.format("F%03d", max + 1);
     }
 
     public List<Feedback> getAllFeedbacks() {
-        List<Feedback> feedbackList = new ArrayList<>();
+        List<Feedback> feedbacks = new ArrayList<>();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(FEEDBACK_FILE))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(feedbackFile))) {
             String line;
 
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",", 6);
 
                 if (parts.length == 6) {
-                    Feedback feedback = new Feedback(
+                    feedbacks.add(new Feedback(
                             parts[0],
                             parts[1],
                             Integer.parseInt(parts[2]),
                             parts[3],
                             parts[4],
                             parts[5]
-                    );
-                    feedbackList.add(feedback);
+                    ));
                 }
             }
         } catch (IOException e) {
             System.out.println("Error reading feedbacks: " + e.getMessage());
         }
 
-        return feedbackList;
+        return feedbacks;
     }
 
-    public Feedback getFeedbackById(String feedbackId) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(FEEDBACK_FILE))) {
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(",", 6);
-
-                if (parts.length == 6 && parts[0].equals(feedbackId)) {
-                    return new Feedback(
-                            parts[0],
-                            parts[1],
-                            Integer.parseInt(parts[2]),
-                            parts[3],
-                            parts[4],
-                            parts[5]
-                    );
-                }
-            }
-        } catch (IOException e) {
-            System.out.println("Error searching feedback: " + e.getMessage());
-        }
-
-        return null;
-    }
-
-    public boolean updateFeedback(String feedbackId, int newRating, String newCategory, String newComment, String newDate) {
-        List<Feedback> feedbackList = getAllFeedbacks();
+    public boolean updateFeedback(String feedbackId, int newRating, String newCategory, String newComment) {
+        List<Feedback> feedbacks = getAllFeedbacks();
         List<String> updatedLines = new ArrayList<>();
         boolean updated = false;
 
-        for (Feedback feedback : feedbackList) {
+        for (Feedback feedback : feedbacks) {
             if (feedback.getFeedbackId().equals(feedbackId)) {
                 feedback.setRating(newRating);
                 feedback.setCategory(newCategory);
                 feedback.setComment(newComment);
-                feedback.setDate(newDate);
                 updated = true;
             }
 
@@ -103,18 +101,18 @@ public class FeedbackService {
         }
 
         if (updated) {
-            FileUtil.writeAllLines(FEEDBACK_FILE, updatedLines);
+            FileUtil.writeAllLines(feedbackFile, updatedLines);
         }
 
         return updated;
     }
 
     public boolean deleteFeedback(String feedbackId) {
-        List<Feedback> feedbackList = getAllFeedbacks();
+        List<Feedback> feedbacks = getAllFeedbacks();
         List<String> updatedLines = new ArrayList<>();
         boolean deleted = false;
 
-        for (Feedback feedback : feedbackList) {
+        for (Feedback feedback : feedbacks) {
             if (feedback.getFeedbackId().equals(feedbackId)) {
                 deleted = true;
                 continue;
@@ -131,9 +129,20 @@ public class FeedbackService {
         }
 
         if (deleted) {
-            FileUtil.writeAllLines(FEEDBACK_FILE, updatedLines);
+            FileUtil.writeAllLines(feedbackFile, updatedLines);
         }
 
         return deleted;
     }
+
+    public Feedback getFeedbackById(String feedbackId) {
+        for (Feedback feedback : getAllFeedbacks()) {
+            if (feedback.getFeedbackId().equals(feedbackId)) {
+                return feedback;
+            }
+        }
+        return null;
+    }
+
+
 }
